@@ -65,7 +65,7 @@ jobs:
           go run gotest.tools/gotestsum@latest --format=testdox  -- -covermode=atomic -coverprofile=coverage.txt ./...
           grep -v "main.go" coverage.txt > coverage.tmp && mv coverage.tmp coverage.txt
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v7
         with:
           flags: ${{ matrix.os }},go-${{ matrix.go }}
           token: ${{ secrets.CODECOV_TOKEN }}
